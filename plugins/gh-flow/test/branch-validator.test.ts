@@ -1,15 +1,5 @@
 import { expect, test, describe } from "bun:test";
-
-/**
- * Branch name validator - validates GitHub Flow branch naming convention.
- * Pattern: type/issue-number-kebab-case-description
- * Valid types: feature/, bugfix/, hotfix/
- */
-
-function isValidBranchName(branchName: string): boolean {
-  const regex = /^(feature|bugfix|hotfix)\/\d+-[a-z0-9]+(-[a-z0-9]+)*$/;
-  return regex.test(branchName);
-}
+import { isValidBranchName, getBranchNameError } from "../src/branch-validator";
 
 describe("Branch Name Validator", () => {
   describe("valid branch names", () => {
@@ -73,6 +63,23 @@ describe("Branch Name Validator", () => {
 
     test("feature/42 - no description", () => {
       expect(isValidBranchName("feature/42")).toBe(false);
+    });
+  });
+
+  describe("getBranchNameError", () => {
+    test("returns specific error for invalid prefix", () => {
+      const error = getBranchNameError("fix/42-something");
+      expect(error).toContain('Invalid prefix "fix"');
+    });
+
+    test("returns specific error for invalid slug", () => {
+      const error = getBranchNameError("feature/42-AddUserAuth");
+      expect(error).toContain("Invalid slug");
+    });
+
+    test("returns generic error for malformed branch", () => {
+      const error = getBranchNameError("not-a-slash");
+      expect(error).toContain("must follow format");
     });
   });
 });
