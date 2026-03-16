@@ -25,13 +25,21 @@ export function getBranchNameError(branchName: string): string {
     return 'Branch name must follow format: type/<number>-<description>';
   }
 
-  const [prefix, slug] = branchName.split('/');
+  const [prefix, slug]= branchName.split('/');
 
-  if (!['feature', 'bugfix', 'hotfix'].includes(prefix)) {
+  if (!['feature', 'bugfix', 'hotfix'].includes(prefix as string)) {
     return `Invalid prefix "${prefix}". Must be one of: feature, bugfix, hotfix`;
   }
 
-  if (!slug || !/^\d+-[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+  if (!slug) {
+    return 'Missing slug. Must include issue number: <number>-<description>';
+  }
+
+  if (!/^\d/.test(slug)) {
+    return `Missing issue number. Slug must start with a number: <number>-<description>`;
+  }
+
+  if (!/^\d+-[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
     return `Invalid slug "${slug}". Must be: <number>-<kebab-case-description>`;
   }
 

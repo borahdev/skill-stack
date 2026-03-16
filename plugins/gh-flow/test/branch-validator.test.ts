@@ -77,6 +77,11 @@ describe("Branch Name Validator", () => {
       expect(error).toContain("Invalid slug");
     });
 
+    test("returns specific error for missing issue number", () => {
+      const error = getBranchNameError("feature/add-user-auth");
+      expect(error).toContain("Missing issue number");
+    });
+
     test("returns generic error for malformed branch", () => {
       const error = getBranchNameError("not-a-slash");
       expect(error).toContain("must follow format");
