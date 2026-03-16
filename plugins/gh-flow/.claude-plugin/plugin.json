@@ -1,0 +1,9 @@
+{
+  "name": "github-flow",
+  "description": "Complete GitHub Flow lifecycle — from issue creation through feature development, merge cleanup, to release tagging. Four skills with deterministic hook enforcement for branch naming, conventional commits, CI gating, semver validation, and more.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Himanshu Borah"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "skill-stack",
+  "owner": {
+    "name": "Himanshu Borah"
+  },
+  "metadata": {
+    "description": "Local marketplace of Claude Code plugins",
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "gh-flow",
+      "source": "./gh-flow",
+      "description": "Complete GitHub Flow lifecycle — issue creation, feature development, merge cleanup, and release tagging. Includes deterministic hook enforcement for branch naming, conventional commits, CI gating, and semver validation.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Himanshu Borah"
+      },
+      "license": "MIT",
+      "category": "workflow",
+      "tags": [
+        "git",
+        "github",
+        "workflow",
+        "commits",
+        "release",
+        "ci"
+      ]
+    }
+  ]
+}
