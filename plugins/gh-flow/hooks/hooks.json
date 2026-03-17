@@ -17,6 +17,12 @@
       "matcher": "Bash",
       "command": "bun run plugins/gh-flow/src/hooks/stale-main-guard.ts",
       "description": "Ensures main is up-to-date before creating a feature branch"
+    },
+    {
+      "event": "Stop",
+      "matcher": "",
+      "command": "bun run plugins/gh-flow/src/hooks/kickoff-checklist.ts",
+      "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
     }
   ]
 }
