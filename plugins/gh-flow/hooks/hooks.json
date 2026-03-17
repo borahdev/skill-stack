@@ -23,6 +23,24 @@
       "matcher": "",
       "command": "bun run plugins/gh-flow/src/hooks/kickoff-checklist.ts",
       "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/ci-gate.ts",
+      "description": "Blocks gh pr merge if CI checks are failing or pending"
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/merge-strategy.ts",
+      "description": "Enforces --squash --delete-branch on gh pr merge"
+    },
+    {
+      "event": "Stop",
+      "matcher": "",
+      "command": "bun run plugins/gh-flow/src/hooks/cleanup-verification.ts",
+      "description": "Verifies branch cleanup and main sync after merge"
     }
   ]
 }
