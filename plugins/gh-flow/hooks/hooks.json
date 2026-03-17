@@ -41,6 +41,30 @@
       "matcher": "",
       "command": "bun run plugins/gh-flow/src/hooks/cleanup-verification.ts",
       "description": "Verifies branch cleanup and main sync after merge"
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/semver-validator.ts",
+      "description": "Validates semver format and ensures version > latest tag"
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/dirty-worktree.ts",
+      "description": "Blocks git tag / gh release create with uncommitted changes"
+    },
+    {
+      "event": "Stop",
+      "matcher": "",
+      "command": "bun run plugins/gh-flow/src/hooks/release-completeness.ts",
+      "description": "Verifies tag on remote, GitHub Release exists with body"
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/changelog-capture.ts",
+      "description": "Generates changelog entry after gh release create"
     }
   ]
 }
