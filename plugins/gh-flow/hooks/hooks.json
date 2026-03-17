@@ -11,6 +11,12 @@
       "matcher": "Bash",
       "command": "bun run plugins/gh-flow/src/hooks/branch-validator.ts",
       "description": "Validates branch names on git checkout -b / git switch -c"
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/stale-main-guard.ts",
+      "description": "Ensures main is up-to-date before creating a feature branch"
     }
   ]
 }
