@@ -1,0 +1,10 @@
+{
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "bun run plugins/gh-flow/src/hooks/pre-push.ts",
+      "description": "Blocks direct git push to main/master — enforces PR-based workflow"
+    }
+  ]
+}
