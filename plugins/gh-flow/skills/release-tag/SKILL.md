@@ -11,53 +11,27 @@ description: >
 
 # Release tag
 
-Tag a version, create a GitHub Release, and ship it.
-
 ## Workflow
 
-1. **Ensure main is clean and current**
+1. Ensure main is clean and current
    ```bash
-   git checkout main
-   git pull origin main
-   git status  # must be clean
+   git checkout main && git pull origin main && git status
    ```
 
-2. **Create an annotated tag**
+2. Create and push an annotated tag
    ```bash
    git tag -a v1.2.0 -m "Release v1.2.0"
-   ```
-
-3. **Push the tag**
-   ```bash
    git push origin v1.2.0
    ```
 
-4. **Create GitHub Release with auto-generated notes**
+3. Create GitHub Release with auto-generated notes
    ```bash
    gh release create v1.2.0 --generate-notes --title "v1.2.0"
    ```
-
-## Version format (Semantic Versioning)
-
-All versions follow semver with a `v` prefix:
-
-- **Major** (`v2.0.0`): breaking changes
-- **Minor** (`v1.1.0`): new features, backwards compatible
-- **Patch** (`v1.0.1`): bug fixes only
-- **Pre-release** (`v1.1.0-beta.1`): pre-release versions
-
-## What hooks enforce automatically
-
-- Version strings validated against semver format (regex, instant)
-- Version must be strictly greater than the latest existing tag
-- `v` prefix auto-added if missing
-- Cannot tag with uncommitted changes (dirty worktree blocked)
-- Must be on main branch
-- Main must be up to date with origin
-- On completion: tag on remote, GitHub Release exists with a body
 
 ## What you handle
 
 - Deciding major vs minor vs patch bump (semantic understanding)
 - Writing release notes in clear, user-facing language
-- Generating the GitHub Release body narrative
+
+See `references/CONVENTIONS.md` for semver rules and hook behavior.
