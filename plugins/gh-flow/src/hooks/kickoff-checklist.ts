@@ -40,14 +40,14 @@ if (import.meta.main) {
 
     const missing = validateChecklist(issueData);
     if (missing.length > 0) {
-      console.log(
-        [
-          `Kickoff checklist incomplete for issue #${issueNumber}:`,
-          ...missing.map((item: string) => `  - ${item}`),
-          '',
-          'Please fix these before continuing.',
-        ].join('\n')
-      );
+      const message = [
+        `Kickoff checklist incomplete for issue #${issueNumber}:`,
+        ...missing.map((item: string) => `  - ${item}`),
+        '',
+        'Please fix these before continuing.',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

@@ -29,13 +29,13 @@ if (import.meta.main) {
   const normalized = normalizeVersion(version);
 
   if (!isValidSemver(normalized)) {
-    console.log(
-      [
-        `Invalid version: "${version}"`,
-        'Must follow semantic versioning: v<MAJOR>.<MINOR>.<PATCH>[-prerelease]',
-        'Examples: v1.0.0, v2.1.0-beta.1',
-      ].join('\n')
-    );
+    const message = [
+      `Invalid version: "${version}"`,
+      'Must follow semantic versioning: v<MAJOR>.<MINOR>.<PATCH>[-prerelease]',
+      'Examples: v1.0.0, v2.1.0-beta.1',
+    ].join('\n');
+    console.error(message);
+    console.log(message);
     process.exit(2);
   }
 
@@ -52,12 +52,12 @@ if (import.meta.main) {
     if (latestTag) {
       const latestNormalized = normalizeVersion(latestTag);
       if (compareSemver(normalized, latestNormalized) <= 0) {
-        console.log(
-          [
-            `Version ${version} is not greater than latest tag ${latestTag}.`,
-            'New version must be strictly greater than the current latest.',
-          ].join('\n')
-        );
+        const message = [
+          `Version ${version} is not greater than latest tag ${latestTag}.`,
+          'New version must be strictly greater than the current latest.',
+        ].join('\n');
+        console.error(message);
+        console.log(message);
         process.exit(2);
       }
     }

@@ -27,14 +27,14 @@ if (import.meta.main) {
 
   const missing = getMissingMergeFlags(bashCommand);
   if (missing.length > 0) {
-    console.log(
-      [
-        `Missing required merge flags: ${missing.join(', ')}`,
-        'Team convention requires squash merge with branch deletion.',
-        '',
-        `Use: ${buildCorrectedCommand(bashCommand, missing)}`,
-      ].join('\n')
-    );
+    const message = [
+      `Missing required merge flags: ${missing.join(', ')}`,
+      'Team convention requires squash merge with branch deletion.',
+      '',
+      `Use: ${buildCorrectedCommand(bashCommand, missing)}`,
+    ].join('\n');
+    console.error(message);
+    console.log(message);
     process.exit(2);
   }
 

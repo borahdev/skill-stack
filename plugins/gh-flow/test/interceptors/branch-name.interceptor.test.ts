@@ -1,6 +1,6 @@
 import { expect, test, describe } from 'bun:test';
 import { BranchNameInterceptor } from '../../src/interceptors/branch-name.interceptor';
-import { CommandParser } from '../../../../scripts/cli';
+import { CommandParser } from '../../src/cli';
 
 const interceptor = new BranchNameInterceptor();
 

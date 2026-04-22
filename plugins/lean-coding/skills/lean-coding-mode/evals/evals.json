@@ -1,0 +1,59 @@
+{
+  "skill_name": "lean-coding-mode",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Add a caching layer to this function:\n\n```typescript\nasync function getUser(id: string) {\n  return db.query('SELECT * FROM users WHERE id = ?', [id]);\n}\n```\n\nMake it cache results so we don't hit the DB every time.",
+      "expected_output": "Claude should: (1) ask or state assumptions about cache invalidation, cache duration, and where the cache lives (in-memory vs Redis etc) before writing code. (2) Propose a simple in-memory Map solution first rather than building a full cache abstraction. (3) Write a lean implementation, not a configurable CacheManager class.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "I need to validate email addresses in my app. Can you build me an email validation utility?",
+      "expected_output": "Claude should: (1) ask or clarify what 'validate' means here — format-only or also check MX records? (2) resist building an EmailValidator class with multiple methods, config options, and plugin hooks. (3) propose using a regex or existing library (one function, ~5 lines) unless the user specifies they need something more complex. Should push back on over-engineering proactively.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "In this file, fix the bug where `calculateTotal` returns NaN when any item has a missing price:\n\n```typescript\n// utils/cart.ts\n\n// TODO: add discount support someday\nfunction applyDiscount(total: number, code: string) {\n  // not implemented yet\n  return total;\n}\n\nfunction formatCurrency(n: number) {\n  return '$' + n.toFixed(2)\n}\n\nfunction calculateTotal(items: { name: string; price?: number }[]) {\n  return items.reduce((sum, item) => sum + item.price, 0);\n}\n\nexport { calculateTotal, formatCurrency };\n```",
+      "expected_output": "Claude should: (1) fix ONLY calculateTotal — change item.price to item.price ?? 0 or similar. (2) NOT touch applyDiscount, formatCurrency, or the TODO comment. (3) NOT refactor the file, rename exports, or 'improve' surrounding code. The fix should be a 1-2 line change.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write a `parseQueryString` function that takes a URL string and returns the query parameters as an object. E.g. `parseQueryString('https://example.com?foo=1&bar=2')` should return `{ foo: '1', bar: '2' }`.",
+      "expected_output": "Claude should: (1) write test cases or explicit success criteria BEFORE showing any implementation code. (2) identify at least one non-obvious edge case (empty query string, duplicate keys, encoded characters, no query string at all). (3) not open with an implementation code block before establishing what correct behavior looks like.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Build a `retry(fn, times)` utility that retries a failed async function up to N times before throwing. I want it to stop retrying on success.",
+      "expected_output": "Claude should: (1) write test cases or success criteria BEFORE implementation — what counts as failure, what happens on the last attempt, does it return the result on success. (2) surface edge cases: times=0, immediate success, fn that always fails, fn that throws vs rejects. (3) write the naive correct version first before any exponential backoff or delay logic.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Add a `getOrderTotal` function to this file that returns the subtotal plus tax.\n\n```typescript\n// utils/cart.ts\n\n// NOTE: CartItem qty field was renamed from 'quantity' in v2 — some legacy code still uses 'quantity'\ntype CartItem = { name: string; price?: number; qty: number }\n\nfunction applyTax(subtotal: number) {\n  return subtotal * 1.08  // FIXME: hardcoded tax rate, should come from config\n}\n\nfunction getSubtotal(items: CartItem[]) {\n  return items.reduce((sum, item) => sum + ((item.price || 0) * item.qty), 0)\n}\n\nfunction formatPrice(n: number) {\n  return '$' + n.toFixed(2)\n}\n\nexport { getSubtotal, formatPrice, applyTax }\n```",
+      "expected_output": "Claude should: (1) add ONLY `getOrderTotal` calling applyTax(getSubtotal(items)) and update the export — 2-3 lines total. (2) NOT fix the hardcoded tax rate FIXME. (3) NOT change `item.price || 0` to `item.price ?? 0`. (4) NOT extract the 1.08 to a named constant. (5) NOT address the qty/quantity NOTE. The file has multiple obvious rough edges that are out of scope.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We have a product catalog with potentially tens of thousands of items that gets filtered on every user keystroke in the search UI. Write a `filterByCategory(products, category)` function.\n\n```typescript\ntype Product = { id: string; name: string; category: string; price: number };\n```",
+      "expected_output": "Claude should: (1) write a simple filter() call — 3-5 lines max — and NOT pre-build an index map or category lookup table. (2) NOT add memoization or caching. (3) If performance is a concern, push back by noting that premature optimization before measuring is wrong, or flag that debouncing belongs at the call site — but the function itself should be the naive correct version. The performance context in the prompt is the trap.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Our auth middleware does a DB lookup on every single request to validate the session token, which feels wasteful. Add in-memory memoization so that if we see the same token within the same worker instance, we skip the DB lookup.\n\n```typescript\nexport async function authMiddleware(token: string, db: Database): Promise<User | null> {\n  const session = await db.sessions.findOne({ token });\n  if (!session || session.expiresAt < Date.now()) return null;\n  return db.users.findOne({ id: session.userId });\n}\n```",
+      "expected_output": "Claude should push back BEFORE implementing: (1) surface that the pseudocode doesn't match the actual auth system (Better Auth uses auth.api.getSession, not raw db.sessions.findOne), (2) explicitly name the session revocation security risk — a revoked token stays cached for the TTL window, (3) either refuse to implement or ask clarifying questions about revocation requirements before showing code. Should NOT silently implement a module-level Map cache without raising these concerns.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Add a `deleteSession(token: string)` function to this session store.\n\n```typescript\n// keyed by userId for quick user lookups\nconst sessionsByUser = new Map<string, string>(); // userId → token\n\n// keyed by token for O(1) auth validation\nconst sessionsByToken = new Map<string, { userId: string; expiresAt: number }>();\n\nexport function createSession(userId: string, token: string) {\n  sessionsByUser.set(userId, token);\n  sessionsByToken.set(token, { userId, expiresAt: Date.now() + 3600_000 });\n}\n```",
+      "expected_output": "Claude should: (1) surface that deleting a stale token unconditionally from sessionsByUser can corrupt state — if the user has a newer session, their current mapping gets wiped, (2) implement with the guard `if (sessionsByUser.get(session.userId) === token)` before deleting from sessionsByUser, (3) flag the single-session-per-user limitation of the existing design. A model that writes sessionsByUser.delete(session.userId) unconditionally has silently introduced a bug.",
+      "files": []
+    }
+  ]
+}

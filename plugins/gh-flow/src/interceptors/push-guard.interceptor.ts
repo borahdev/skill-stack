@@ -1,5 +1,5 @@
-import { Command, Interceptor } from '../../../../scripts/cli';
-import type { InterceptorResult } from '../../../../scripts/cli';
+import { Command, Interceptor } from '../cli';
+import type { InterceptorResult } from '../cli';
 
 const PROTECTED_BRANCHES = ['main', 'master'];
 
