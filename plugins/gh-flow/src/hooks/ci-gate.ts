@@ -40,7 +40,6 @@ if (import.meta.main) {
         'Wait for checks to complete or fix failures.',
       ].join('\n');
       console.error(message);
-      console.log(message);
       process.exit(2);
     }
   } catch {

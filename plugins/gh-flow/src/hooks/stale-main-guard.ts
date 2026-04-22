@@ -7,7 +7,7 @@
  *
  * Exit codes:
  *   0 → allow the command to run
- *   2 → block the command; stdout is sent back to Claude as an instruction
+ *   2 → block the command; stderr is sent back to Claude as an instruction
  */
 
 if (import.meta.main) {
@@ -40,7 +40,6 @@ if (import.meta.main) {
         '  git pull origin main',
       ].join('\n');
       console.error(message);
-      console.log(message);
       process.exit(2);
     }
   } catch {

@@ -34,7 +34,6 @@ if (import.meta.main) {
       `Use: ${buildCorrectedCommand(bashCommand, missing)}`,
     ].join('\n');
     console.error(message);
-    console.log(message);
     process.exit(2);
   }
 

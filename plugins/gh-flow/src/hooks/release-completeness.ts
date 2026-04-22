@@ -38,7 +38,6 @@ if (import.meta.main) {
         'Please complete the release.',
       ].join('\n');
       console.error(message);
-      console.log(message);
       process.exit(2);
     }
   } catch {
