@@ -6,36 +6,43 @@
         "hooks": [
           {
             "type": "command",
+            "if": "Bash(git push *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pre-push.ts",
             "description": "Blocks direct git push to main/master — enforces PR-based workflow"
           },
           {
             "type": "command",
+            "if": "Bash(git checkout -b *|git switch -c *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/branch-validator.ts",
             "description": "Validates branch names on git checkout -b / git switch -c"
           },
           {
             "type": "command",
+            "if": "Bash(git checkout -b *|git switch -c *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/stale-main-guard.ts",
             "description": "Ensures main is up-to-date before creating a feature branch"
           },
           {
             "type": "command",
+            "if": "Bash(gh pr merge *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/ci-gate.ts",
             "description": "Blocks gh pr merge if CI checks are failing or pending"
           },
           {
             "type": "command",
+            "if": "Bash(gh pr merge *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/merge-strategy.ts",
             "description": "Enforces --squash --delete-branch on gh pr merge"
           },
           {
             "type": "command",
+            "if": "Bash(git tag *|gh release create *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/semver-validator.ts",
             "description": "Validates semver format and ensures version > latest tag"
           },
           {
             "type": "command",
+            "if": "Bash(git tag *|gh release create *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/dirty-worktree.ts",
             "description": "Blocks git tag / gh release create with uncommitted changes"
           }
@@ -48,6 +55,7 @@
         "hooks": [
           {
             "type": "command",
+            "if": "Bash(gh release create *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/changelog-capture.ts",
             "description": "Generates changelog entry after gh release create"
           }

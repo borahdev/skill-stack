@@ -10,6 +10,8 @@
  *   2 → block (dirty worktree)
  */
 
+import { stripQuotedArgs } from './utils';
+
 if (import.meta.main) {
   const raw = await Bun.stdin.text();
 
@@ -52,5 +54,6 @@ if (import.meta.main) {
  * Detect if a command is a tag or release creation command.
  */
 export function isTagOrReleaseCommand(command: string): boolean {
-  return /git\s+tag\s/.test(command) || /gh\s+release\s+create/.test(command);
+  const cmd = stripQuotedArgs(command);
+  return /git\s+tag\s/.test(cmd) || /gh\s+release\s+create/.test(cmd);
 }

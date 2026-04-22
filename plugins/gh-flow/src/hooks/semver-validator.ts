@@ -10,6 +10,8 @@
  *   2 → block (invalid version or not greater than latest)
  */
 
+import { stripQuotedArgs } from './utils';
+
 if (import.meta.main) {
   const raw = await Bun.stdin.text();
 
@@ -86,12 +88,14 @@ export function normalizeVersion(version: string): string {
  * Extract a version string from a git tag or gh release create command.
  */
 export function extractVersion(command: string): string | null {
+  const cmd = stripQuotedArgs(command);
+
   // git tag -a v1.2.0 ...
-  const tagMatch = command.match(/git\s+tag\s+(?:-[a-zA-Z]\s+)*?(v?\d+\.\d+\.\d+\S*)/);
+  const tagMatch = cmd.match(/git\s+tag\s+(?:-[a-zA-Z]\s+)*?(v?\d+\.\d+\.\d+\S*)/);
   if (tagMatch) return tagMatch[1]!;
 
   // gh release create v1.2.0 ...
-  const releaseMatch = command.match(/gh\s+release\s+create\s+(v?\d+\.\d+\.\d+\S*)/);
+  const releaseMatch = cmd.match(/gh\s+release\s+create\s+(v?\d+\.\d+\.\d+\S*)/);
   if (releaseMatch) return releaseMatch[1]!;
 
   return null;

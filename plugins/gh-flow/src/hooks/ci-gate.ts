@@ -9,6 +9,8 @@
  *   2 → block (CI checks failing/pending)
  */
 
+import { stripQuotedArgs } from './utils';
+
 if (import.meta.main) {
   const raw = await Bun.stdin.text();
 
@@ -54,7 +56,7 @@ if (import.meta.main) {
  * Detect if a command is a `gh pr merge` command.
  */
 export function isMergeCommand(command: string): boolean {
-  return /gh\s+pr\s+merge/.test(command);
+  return /gh\s+pr\s+merge/.test(stripQuotedArgs(command));
 }
 
 /**
