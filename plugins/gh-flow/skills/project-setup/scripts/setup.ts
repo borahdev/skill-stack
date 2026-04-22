@@ -96,19 +96,29 @@ const projectTitle = `${repoName} Roadmap`;
 let projectNumber: number | null = null;
 let projectUrl: string | null = null;
 
-const createResult = await Bun.$`gh project create --owner ${OWNER} --title ${projectTitle} --format json`.quiet().nothrow();
+// gh project create outputs a plain URL: https://github.com/users/owner/projects/N
+const createResult = await Bun.$`gh project create --owner ${OWNER} --title ${projectTitle}`.quiet().nothrow();
 
 if (createResult.exitCode === 0) {
-  const data = JSON.parse(createResult.text().trim());
-  projectNumber = data.number;
-  projectUrl = data.url;
-  ok(`Created project #${projectNumber} — "${projectTitle}"`);
-} else {
-  // Try to find existing project with same title
+  const output = createResult.text().trim();
+  const urlMatch = output.match(/https:\/\/github\.com\/[^\s]+\/projects\/(\d+)/);
+  if (urlMatch) {
+    projectUrl = urlMatch[0]!;
+    projectNumber = parseInt(urlMatch[1]!, 10);
+    ok(`Created project #${projectNumber} — "${projectTitle}"`);
+  }
+}
+
+if (projectNumber === null) {
+  // Project may already exist — find it by title
   const listResult = await Bun.$`gh project list --owner ${OWNER} --format json`.quiet().nothrow();
   if (listResult.exitCode === 0) {
-    const list = JSON.parse(listResult.text().trim());
-    const existing = list.projects?.find((p: { title: string; number: number; url: string }) => p.title === projectTitle);
+    const text = listResult.text().trim();
+    // gh project list --format json wraps in { projects: [...] } or is a bare array
+    const parsed = JSON.parse(text);
+    const items: { title: string; number: number; url: string }[] =
+      Array.isArray(parsed) ? parsed : (parsed.projects ?? []);
+    const existing = items.find(p => p.title === projectTitle);
     if (existing) {
       projectNumber = existing.number;
       projectUrl = existing.url;
