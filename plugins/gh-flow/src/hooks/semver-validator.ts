@@ -35,7 +35,6 @@ if (import.meta.main) {
       'Examples: v1.0.0, v2.1.0-beta.1',
     ].join('\n');
     console.error(message);
-    console.log(message);
     process.exit(2);
   }
 
@@ -57,7 +56,6 @@ if (import.meta.main) {
           'New version must be strictly greater than the current latest.',
         ].join('\n');
         console.error(message);
-        console.log(message);
         process.exit(2);
       }
     }

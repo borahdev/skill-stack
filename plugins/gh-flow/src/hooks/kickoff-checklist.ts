@@ -14,7 +14,7 @@
  *
  * Exit codes:
  *   0 → all checks pass (or not in a kickoff context)
- *   2 → checklist incomplete; stdout is sent back to Claude as an instruction
+ *   2 → checklist incomplete; stderr is sent back to Claude as an instruction
  */
 
 import { isValidBranchName } from '../branch-validator';
@@ -47,7 +47,6 @@ if (import.meta.main) {
         'Please fix these before continuing.',
       ].join('\n');
       console.error(message);
-      console.log(message);
       process.exit(2);
     }
   } catch {

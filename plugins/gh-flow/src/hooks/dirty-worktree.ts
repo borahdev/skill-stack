@@ -39,7 +39,6 @@ if (import.meta.main) {
         '  git stash',
       ].join('\n');
       console.error(message);
-      console.log(message);
       process.exit(2);
     }
   } catch {

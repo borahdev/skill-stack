@@ -7,7 +7,7 @@
  *
  * Exit codes:
  *   0 → allow the command to run
- *   2 → block the command; stdout is sent back to Claude as an instruction
+ *   2 → block the command; stderr is sent back to Claude as an instruction
  */
 
 import { CLI } from '../cli';
@@ -31,7 +31,6 @@ const result = cli.run();
 
 if (result?.action === 'block') {
   console.error(result.message);
-  console.log(result.message);
   process.exit(2);
 }
 
