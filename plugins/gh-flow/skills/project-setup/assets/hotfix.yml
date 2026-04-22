@@ -1,0 +1,19 @@
+name: "Hotfix"
+description: "Urgent production fix"
+labels: ["hotfix", "priority:high"]
+body:
+  - type: textarea
+    id: impact
+    label: Impact & Urgency
+    placeholder: "What is breaking? Who is affected?"
+  - type: textarea
+    id: scope
+    label: Fix Scope
+    description: Keep it minimal — smallest safe fix only.
+  - type: textarea
+    id: tasks
+    label: Tasks
+    value: |
+      - [ ] Apply fix
+      - [ ] Test in staging
+      - [ ] Deploy

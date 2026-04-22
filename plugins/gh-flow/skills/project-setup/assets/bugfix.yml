@@ -1,0 +1,24 @@
+name: "Bug Fix"
+description: "A bug that needs fixing"
+labels: ["bugfix"]
+body:
+  - type: textarea
+    id: description
+    label: Bug Description
+  - type: textarea
+    id: repro
+    label: Steps to Reproduce
+    value: |
+      1.
+      2.
+  - type: textarea
+    id: expected
+    label: Expected vs Actual
+    placeholder: "Expected: ...\nActual: ..."
+  - type: textarea
+    id: tasks
+    label: Fix Tasks
+    value: |
+      - [ ] Identify root cause
+      - [ ] Apply fix
+      - [ ] Add regression test

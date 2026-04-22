@@ -6,6 +6,12 @@
         "hooks": [
           {
             "type": "command",
+            "if": "Bash(gh issue create *)",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-template-guard.ts",
+            "description": "Blocks gh issue create if type label or required template sections are missing"
+          },
+          {
+            "type": "command",
             "if": "Bash(git push *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pre-push.ts",
             "description": "Blocks direct git push to main/master — enforces PR-based workflow"
@@ -55,6 +61,18 @@
         "hooks": [
           {
             "type": "command",
+            "if": "Bash(bun *setup.ts*)",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/project-setup-commit.ts",
+            "description": "Auto-commits .github/ files after project-setup script runs"
+          },
+          {
+            "type": "command",
+            "if": "Bash(gh issue create *)",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-project-add.ts",
+            "description": "Adds newly created issue to GitHub Project defined in .github/metadata.json"
+          },
+          {
+            "type": "command",
             "if": "Bash(gh release create *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/changelog-capture.ts",
             "description": "Generates changelog entry after gh release create"
@@ -70,6 +88,11 @@
             "type": "command",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/kickoff-checklist.ts",
             "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-plan-checklist.ts",
+            "description": "Warns if a recently created issue is missing type label, milestone, or assignee"
           },
           {
             "type": "command",

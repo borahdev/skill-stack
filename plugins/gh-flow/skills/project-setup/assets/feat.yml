@@ -1,0 +1,22 @@
+name: "Feature"
+description: "New feature or enhancement"
+labels: ["feat"]
+body:
+  - type: textarea
+    id: context
+    label: Context & Goal
+    description: What are we building and why?
+  - type: textarea
+    id: approach
+    label: Approach
+    description: How should this be implemented? (Claude fills this in issue-plan mode)
+  - type: textarea
+    id: tasks
+    label: Tasks
+    value: |
+      - [ ]
+      - [ ]
+  - type: textarea
+    id: acceptance
+    label: Acceptance Criteria
+    description: How do we know this is done?
