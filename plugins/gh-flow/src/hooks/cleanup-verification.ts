@@ -49,9 +49,8 @@ if (import.meta.main) {
 export async function verifyCleanup(): Promise<string[]> {
   const issues: string[] = [];
 
-  // Check main is up to date
+  // Check main is up to date against last-known remote state (no fetch — avoids network hit on every Stop)
   try {
-    await Bun.$`git fetch origin`.quiet();
     const behindResult = await Bun.$`git rev-list --count HEAD..origin/main`.quiet();
     const behind = parseInt(behindResult.text().trim(), 10);
     if (behind > 0) {
