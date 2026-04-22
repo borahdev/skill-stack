@@ -1,10 +1,14 @@
 name: "Bug Fix"
 description: "A bug that needs fixing"
+title: "bugfix: "
 labels: ["bugfix"]
 body:
   - type: textarea
     id: description
     label: Bug Description
+    placeholder: |
+      What is broken? What was the expected behaviour?
+      Include any error messages or screenshots if available.
   - type: textarea
     id: repro
     label: Steps to Reproduce
@@ -14,7 +18,9 @@ body:
   - type: textarea
     id: expected
     label: Expected vs Actual
-    placeholder: "Expected: ...\nActual: ..."
+    placeholder: |
+      Expected: what should happen
+      Actual: what currently happens
   - type: textarea
     id: tasks
     label: Fix Tasks

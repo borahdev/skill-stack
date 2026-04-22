@@ -1,15 +1,22 @@
 name: "Feature"
 description: "New feature or enhancement"
+title: "feat: "
 labels: ["feat"]
 body:
   - type: textarea
     id: context
     label: Context & Goal
     description: What are we building and why?
+    placeholder: |
+      What problem does this solve, and for whom?
+      What does success look like from the user's perspective?
   - type: textarea
     id: approach
     label: Approach
-    description: How should this be implemented? (Claude fills this in issue-plan mode)
+    description: How should this be implemented? Claude fills this in issue-plan mode.
+    placeholder: |
+      Simplest correct implementation path.
+      Reference existing patterns or files where relevant.
   - type: textarea
     id: tasks
     label: Tasks
@@ -20,3 +27,7 @@ body:
     id: acceptance
     label: Acceptance Criteria
     description: How do we know this is done?
+    placeholder: |
+      - [ ] Behaviour X works as described
+      - [ ] Edge case Y is handled
+      - [ ] Existing tests still pass

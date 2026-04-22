@@ -1,15 +1,21 @@
 name: "Hotfix"
 description: "Urgent production fix"
+title: "hotfix: "
 labels: ["hotfix", "priority:high"]
 body:
   - type: textarea
     id: impact
     label: Impact & Urgency
-    placeholder: "What is breaking? Who is affected?"
+    placeholder: |
+      What is broken in production? Who is affected and how severely?
+      When did this start? Is there a workaround?
   - type: textarea
     id: scope
     label: Fix Scope
     description: Keep it minimal — smallest safe fix only.
+    placeholder: |
+      What is the narrowest change that restores correct behaviour?
+      Avoid refactoring or unrelated improvements here.
   - type: textarea
     id: tasks
     label: Tasks
