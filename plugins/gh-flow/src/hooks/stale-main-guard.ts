@@ -10,6 +10,8 @@
  *   2 → block the command; stderr is sent back to Claude as an instruction
  */
 
+import { stripQuotedArgs } from './utils';
+
 if (import.meta.main) {
   const raw = await Bun.stdin.text();
 
@@ -54,5 +56,5 @@ if (import.meta.main) {
  * Detect if a bash command is a branch-creation command.
  */
 export function isBranchCreationCommand(command: string): boolean {
-  return /git\s+(checkout\s+-b|switch\s+-c)\s+/.test(command);
+  return /git\s+(checkout\s+-b|switch\s+-c)\s+/.test(stripQuotedArgs(command));
 }
