@@ -1,5 +1,5 @@
-import { Command, Interceptor } from '../../../../scripts/cli';
-import type { InterceptorResult } from '../../../../scripts/cli/interceptor';
+import { Command, Interceptor } from '../cli';
+import type { InterceptorResult } from '../cli/interceptor';
 
 /**
  * Example concrete interceptor that demonstrates the pattern.

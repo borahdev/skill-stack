@@ -33,14 +33,14 @@ if (import.meta.main) {
     const failing = checks.filter(c => c.state !== 'SUCCESS' && c.state !== 'SKIPPED');
     if (failing.length > 0) {
       const names = failing.map(c => `  - ${c.name}: ${c.state}`).join('\n');
-      console.log(
-        [
-          'CI checks must pass before merging:',
-          names,
-          '',
-          'Wait for checks to complete or fix failures.',
-        ].join('\n')
-      );
+      const message = [
+        'CI checks must pass before merging:',
+        names,
+        '',
+        'Wait for checks to complete or fix failures.',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

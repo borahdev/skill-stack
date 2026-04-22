@@ -34,13 +34,13 @@ if (import.meta.main) {
     const behindCount = parseInt(result.text().trim(), 10);
 
     if (behindCount > 0) {
-      console.log(
-        [
-          `Local branch is behind origin/main by ${behindCount} commit(s).`,
-          'Pull the latest changes before creating a new branch:',
-          '  git pull origin main',
-        ].join('\n')
-      );
+      const message = [
+        `Local branch is behind origin/main by ${behindCount} commit(s).`,
+        'Pull the latest changes before creating a new branch:',
+        '  git pull origin main',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

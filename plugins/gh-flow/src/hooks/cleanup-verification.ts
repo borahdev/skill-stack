@@ -26,14 +26,14 @@ if (import.meta.main) {
 
     const issues = await verifyCleanup();
     if (issues.length > 0) {
-      console.log(
-        [
-          'Merge cleanup incomplete:',
-          ...issues.map(item => `  - ${item}`),
-          '',
-          'Please complete the cleanup steps.',
-        ].join('\n')
-      );
+      const message = [
+        'Merge cleanup incomplete:',
+        ...issues.map(item => `  - ${item}`),
+        '',
+        'Please complete the cleanup steps.',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

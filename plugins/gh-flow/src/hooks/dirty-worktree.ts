@@ -31,15 +31,15 @@ if (import.meta.main) {
 
     if (output.length > 0) {
       const fileCount = output.split('\n').length;
-      console.log(
-        [
-          `Cannot tag/release with ${fileCount} uncommitted change(s).`,
-          'Commit or stash all changes before tagging:',
-          '  git add -A && git commit -m "..."',
-          '  # or',
-          '  git stash',
-        ].join('\n')
-      );
+      const message = [
+        `Cannot tag/release with ${fileCount} uncommitted change(s).`,
+        'Commit or stash all changes before tagging:',
+        '  git add -A && git commit -m "..."',
+        '  # or',
+        '  git stash',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

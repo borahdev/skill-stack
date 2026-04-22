@@ -1,70 +1,80 @@
 {
-  "hooks": [
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/pre-push.ts",
-      "description": "Blocks direct git push to main/master — enforces PR-based workflow"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/branch-validator.ts",
-      "description": "Validates branch names on git checkout -b / git switch -c"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/stale-main-guard.ts",
-      "description": "Ensures main is up-to-date before creating a feature branch"
-    },
-    {
-      "event": "Stop",
-      "matcher": "",
-      "command": "bun run plugins/gh-flow/src/hooks/kickoff-checklist.ts",
-      "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/ci-gate.ts",
-      "description": "Blocks gh pr merge if CI checks are failing or pending"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/merge-strategy.ts",
-      "description": "Enforces --squash --delete-branch on gh pr merge"
-    },
-    {
-      "event": "Stop",
-      "matcher": "",
-      "command": "bun run plugins/gh-flow/src/hooks/cleanup-verification.ts",
-      "description": "Verifies branch cleanup and main sync after merge"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/semver-validator.ts",
-      "description": "Validates semver format and ensures version > latest tag"
-    },
-    {
-      "event": "PreToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/dirty-worktree.ts",
-      "description": "Blocks git tag / gh release create with uncommitted changes"
-    },
-    {
-      "event": "Stop",
-      "matcher": "",
-      "command": "bun run plugins/gh-flow/src/hooks/release-completeness.ts",
-      "description": "Verifies tag on remote, GitHub Release exists with body"
-    },
-    {
-      "event": "PostToolUse",
-      "matcher": "Bash",
-      "command": "bun run plugins/gh-flow/src/hooks/changelog-capture.ts",
-      "description": "Generates changelog entry after gh release create"
-    }
-  ]
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pre-push.ts",
+            "description": "Blocks direct git push to main/master — enforces PR-based workflow"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/branch-validator.ts",
+            "description": "Validates branch names on git checkout -b / git switch -c"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/stale-main-guard.ts",
+            "description": "Ensures main is up-to-date before creating a feature branch"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/ci-gate.ts",
+            "description": "Blocks gh pr merge if CI checks are failing or pending"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/merge-strategy.ts",
+            "description": "Enforces --squash --delete-branch on gh pr merge"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/semver-validator.ts",
+            "description": "Validates semver format and ensures version > latest tag"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/dirty-worktree.ts",
+            "description": "Blocks git tag / gh release create with uncommitted changes"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/changelog-capture.ts",
+            "description": "Generates changelog entry after gh release create"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/kickoff-checklist.ts",
+            "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/cleanup-verification.ts",
+            "description": "Verifies branch cleanup and main sync after merge"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/release-completeness.ts",
+            "description": "Verifies tag on remote, GitHub Release exists with body"
+          }
+        ]
+      }
+    ]
+  }
 }

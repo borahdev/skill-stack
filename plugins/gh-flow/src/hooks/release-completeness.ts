@@ -31,14 +31,14 @@ if (import.meta.main) {
 
     const issues = await verifyRelease(latestTag);
     if (issues.length > 0) {
-      console.log(
-        [
-          `Release incomplete for ${latestTag}:`,
-          ...issues.map(item => `  - ${item}`),
-          '',
-          'Please complete the release.',
-        ].join('\n')
-      );
+      const message = [
+        `Release incomplete for ${latestTag}:`,
+        ...issues.map(item => `  - ${item}`),
+        '',
+        'Please complete the release.',
+      ].join('\n');
+      console.error(message);
+      console.log(message);
       process.exit(2);
     }
   } catch {

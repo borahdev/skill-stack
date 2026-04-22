@@ -1,0 +1,9 @@
+{
+  "name": "lean-coding",
+  "description": "Lean coding principles and best practices. Focus on writing simple, efficient, and maintainable code without over-engineering. Emphasizes clarity, minimalism, and pragmatic solutions.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Himanshu Borah"
+  },
+  "license": "MIT"
+}

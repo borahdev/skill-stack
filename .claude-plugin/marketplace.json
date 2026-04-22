@@ -10,9 +10,9 @@
   "plugins": [
     {
       "name": "gh-flow",
-      "source": "./gh-flow",
+      "source": "./plugins/gh-flow",
       "description": "Complete GitHub Flow lifecycle — issue creation, feature development, merge cleanup, and release tagging. Includes deterministic hook enforcement for branch naming, conventional commits, CI gating, and semver validation.",
-      "version": "0.1.0",
+      "version": "0.1.7",
       "author": {
         "name": "Himanshu Borah"
       },
@@ -25,6 +25,24 @@
         "commits",
         "release",
         "ci"
+      ]
+    },
+    {
+      "name": "lean-coding",
+      "source": "./plugins/lean-coding",
+      "description": "Applies Karpathy's LLM coding best practices — clarify assumptions first, define success criteria, write naive correct implementation before optimizing, stay strictly in scope. Benchmarked at 100% vs 56% baseline on assumption-surfacing and over-engineering prevention.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Himanshu Borah"
+      },
+      "license": "MIT",
+      "category": "coding",
+      "tags": [
+        "coding",
+        "lean",
+        "best-practices",
+        "llm-discipline",
+        "karpathy"
       ]
     }
   ]

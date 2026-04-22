@@ -1,6 +1,6 @@
 import { CommandParser } from './parser';
 import { InterceptorRegistry } from './registry';
-import { InterceptorResult } from './interceptor';
+import type { InterceptorResult } from './interceptor';
 
 /**
  * CLI entry point that initializes and runs the interceptor system.
@@ -56,3 +56,7 @@ export class CLI {
   }
 }
 
+{
+  {
+    const cli = new CLI('gh repo create repository-name --private');
+}}

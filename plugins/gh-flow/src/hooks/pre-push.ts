@@ -10,7 +10,7 @@
  *   2 → block the command; stdout is sent back to Claude as an instruction
  */
 
-import { CLI } from '../../../../scripts/cli';
+import { CLI } from '../cli';
 import { PushGuardInterceptor } from '../interceptors/push-guard.interceptor';
 
 const raw = await Bun.stdin.text();
@@ -30,6 +30,7 @@ cli.getRegistry().register(new PushGuardInterceptor());
 const result = cli.run();
 
 if (result?.action === 'block') {
+  console.error(result.message);
   console.log(result.message);
   process.exit(2);
 }
