@@ -31,9 +31,9 @@ Determine which of the three GitHub Flow types applies:
 
 | Type | When to use | Template |
 |---|---|---|
-| `feat` | New capability, enhancement, anything additive | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/feat.md` |
-| `bugfix` | Something broken that should work | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/bugfix.md` |
-| `hotfix` | Production is broken, fix must go out immediately | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/hotfix.md` |
+| `feat` | New capability, enhancement, anything additive | `${CLAUDE_PROJECT_DIR}/.github/ISSUE_TEMPLATE/feat.md` |
+| `bugfix` | Something broken that should work | `${CLAUDE_PROJECT_DIR}/.github/ISSUE_TEMPLATE/bugfix.md` |
+| `hotfix` | Production is broken, fix must go out immediately | `${CLAUDE_PROJECT_DIR}/.github/ISSUE_TEMPLATE/hotfix.md` |
 
 Read the matching template file now — the body you write in Step 5 must follow its structure.
 
