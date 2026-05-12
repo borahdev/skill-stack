@@ -11,7 +11,7 @@
  */
 
 import { existsSync } from 'node:fs';
-import { unlink, writeFile } from 'node:fs/promises';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -22,7 +22,16 @@ if (!projectDir) {
   process.exit(1);
 }
 
-const draftPath = resolve(projectDir, '.claude', 'issue-draft.md');
+const ghFlowDir = resolve(projectDir, '.claude', 'gh-flow');
+
+// Ensure directory exists and is gitignored on first run
+await mkdir(ghFlowDir, { recursive: true });
+const gitignorePath = join(ghFlowDir, '.gitignore');
+if (!existsSync(gitignorePath)) {
+  await writeFile(gitignorePath, '*\n!.gitignore\n', 'utf8');
+}
+
+const draftPath = resolve(ghFlowDir, 'issue-draft.md');
 
 if (!existsSync(draftPath)) {
   console.error(`No issue draft found at ${draftPath}`);
@@ -76,7 +85,7 @@ try {
 }
 
 // Clean up both files only after confirmed success
-const sentinelPath = resolve(projectDir, '.claude', 'create-issue');
+const sentinelPath = resolve(ghFlowDir, 'create-issue');
 await Promise.all([
   unlink(draftPath),
   unlink(sentinelPath).catch(() => {}),

@@ -70,24 +70,15 @@ The first line (`# type: description`) becomes the issue title. Everything after
 
 If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
-Write the draft to `.claude/issue-draft.md` — no gate, no hook. Immediately after, write the sentinel file `.claude/create-issue` (content: empty string).
+Write the draft to `.claude/gh-flow/issue-draft.md` — no gate, no hook. Immediately after, write the sentinel file `.claude/gh-flow/create-issue` (content: empty string).
 
-The `ask` permission gates the sentinel Write, pausing here so the user can review and edit `.claude/issue-draft.md` before approving. Once approved, the `PostToolUse` hook fires automatically, running `create-issue-from-draft.ts`. Both files are deleted on success.
+The `ask` permission gates the sentinel Write, pausing here so the user can review and edit `.claude/gh-flow/issue-draft.md` before approving. Once approved, the `PostToolUse` hook fires automatically, running `create-issue-from-draft.ts`. Both files are deleted on success.
 
 **STOP after writing the sentinel. Do not output any message. The hook prints the result — any text you add is redundant and wrong.**
 
-## Project setup (one-time)
+## Project setup
 
-One entry is required in the consuming project before the draft workflow is usable:
-
-**1. `.gitignore` — keep drafts out of version control:**
-
-```
-.claude/issue-draft.md
-.claude/create-issue
-```
-
-If the user hasn't done these steps, tell them before running the draft workflow.
+No manual setup required. On first run, the hook automatically creates `.claude/gh-flow/` and a `.gitignore` inside it that ignores all files in the directory — the project's own `.gitignore` is left untouched.
 
 ## What you handle
 
