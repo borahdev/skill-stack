@@ -70,13 +70,13 @@ The first line (`# type: description`) becomes the issue title. Everything after
 
 If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
-Tell the user the draft is at `.claude/issue-draft.md` and they can edit it. When they're ready, run:
+Tell the user the draft is at `.claude/issue-draft.md` and ask them to review it. Once they confirm they're happy with the draft, call the Bash tool with:
 
 ```bash
 bun $CLAUDE_PLUGIN_ROOT/src/hooks/create-issue-from-draft.ts
 ```
 
-This command requires explicit approval — Claude Code will prompt before running it.
+Do not print this command for the user to run themselves — call it via the Bash tool. Claude Code will show an approval prompt before executing it (because of the `ask` permission). Wait for that approval before proceeding to Step 6.
 
 ### Step 6: Output
 
