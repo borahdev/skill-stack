@@ -70,28 +70,33 @@ The first line (`# type: description`) becomes the issue title. Everything after
 
 If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
-Write the draft to `.claude/issue-draft.md`. This triggers a `PostToolUse` hook that runs `create-issue-from-draft.ts` automatically — Claude Code will show an approval prompt before it executes. Tell the user to approve the prompt when they're happy with the draft, or to edit the file first and re-save if they want changes.
+Write the draft to `.claude/issue-draft.md` — no gate, no hook. Tell the user it's ready to review and edit at `.claude/issue-draft.md`.
+
+### Step 6: Create the issue
+
+When the user confirms they're happy with the draft, write the sentinel file `.claude/issue-create` (content: empty string). The `ask` permission gates this Write — the user approves it — and the `PostToolUse` hook fires immediately after, running `create-issue-from-draft.ts`. Both files are deleted on success.
 
 ## Project setup (one-time)
 
 Two entries are required in the consuming project before the draft workflow is usable:
 
-**1. `.claude/settings.json` — gate the hook behind an approval prompt:**
+**1. `.claude/settings.json` — gate the sentinel write behind an approval prompt:**
 
 ```json
 {
   "permissions": {
-    "ask": ["Bash(bun */create-issue-from-draft.ts)"]
+    "ask": ["Write(**/.claude/issue-create)"]
   }
 }
 ```
 
-This ensures Claude Code always prompts before the `PostToolUse` hook creates the issue, even if `Bash` is broadly auto-allowed elsewhere. The prompt fires automatically when `.claude/issue-draft.md` is written — no separate confirmation step needed.
+This is the approval moment: the user has already reviewed and edited the draft, then confirms creation here. The hook fires automatically after approval — hooks bypass the permission system, so the gate is on the sentinel Write, not the hook command.
 
 **2. `.gitignore` — keep drafts out of version control:**
 
 ```
 .claude/issue-draft.md
+.claude/issue-create
 ```
 
 If the user hasn't done these steps, tell them before running the draft workflow.

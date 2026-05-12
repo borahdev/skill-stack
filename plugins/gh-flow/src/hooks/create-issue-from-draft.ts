@@ -2,15 +2,11 @@
 /**
  * Creates a GitHub issue from .claude/issue-draft.md.
  *
- * Draft format:
- *   # type: short description    ← first line, becomes the issue title
- *   <blank line>
- *   ...filled template body...   ← everything after the title line
+ * Triggered by a PostToolUse hook when .claude/issue-create sentinel is written.
+ * The sentinel write is gated by permissions.ask, giving the user a chance to
+ * edit issue-draft.md first, then approve creation in one prompt.
  *
- * Gated by permissions.ask — never auto-allowed. User edits the draft,
- * then approves Claude running this script.
- *
- * Exit 0: issue created, draft deleted, issue URL printed.
+ * Exit 0: issue created, draft + sentinel deleted, issue URL printed.
  * Exit 1: validation error or gh failure — draft preserved for editing.
  */
 
@@ -83,5 +79,9 @@ const issueNumber = issueUrl.split('/').pop();
 console.log(`Issue #${issueNumber} ready: ${issueUrl}`);
 console.log("Run `feature-kickoff` to create the branch.");
 
-// Clean up draft only after confirmed success
-await unlink(draftPath);
+// Clean up both files only after confirmed success
+const sentinelPath = resolve(projectDir, '.claude', 'issue-create');
+await Promise.all([
+  unlink(draftPath),
+  unlink(sentinelPath).catch(() => {}),
+]);
