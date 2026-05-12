@@ -11,8 +11,8 @@
     {
       "name": "gh-flow",
       "source": "./plugins/gh-flow",
-      "description": "Complete GitHub Flow lifecycle — issue creation, feature development, merge cleanup, and release tagging. Includes deterministic hook enforcement for branch naming, conventional commits, CI gating, and semver validation.",
-      "version": "0.1.7",
+      "description": "Complete GitHub Flow lifecycle — issue creation, feature development, and merge cleanup. Includes deterministic hook enforcement for branch naming and conventional commits.",
+      "version": "0.2.2",
       "author": {
         "name": "Himanshu Borah"
       },
