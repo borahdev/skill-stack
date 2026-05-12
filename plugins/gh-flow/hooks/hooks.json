@@ -37,6 +37,19 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Write(*issue-draft.md)",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/create-issue-from-draft.ts",
+            "description": "Creates GitHub issue from issue-draft.md immediately after it's written"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "matcher": "",

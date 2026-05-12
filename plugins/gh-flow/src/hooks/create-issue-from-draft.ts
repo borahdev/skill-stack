@@ -79,8 +79,9 @@ try {
   await unlink(tmpFile).catch(() => {});
 }
 
-console.log(`Issue created: ${issueUrl}`);
-console.log('Run `feature-kickoff` to create the branch.');
+const issueNumber = issueUrl.split('/').pop();
+console.log(`Issue #${issueNumber} ready: ${issueUrl}`);
+console.log("Run `feature-kickoff` to create the branch.");
 
 // Clean up draft only after confirmed success
 await unlink(draftPath);

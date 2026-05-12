@@ -70,29 +70,13 @@ The first line (`# type: description`) becomes the issue title. Everything after
 
 If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
-Tell the user the draft is at `.claude/issue-draft.md` and ask them to review it. Once they confirm they're happy with the draft, call the Bash tool with:
-
-```bash
-bun $CLAUDE_PLUGIN_ROOT/src/hooks/create-issue-from-draft.ts
-```
-
-Do not print this command for the user to run themselves — call it via the Bash tool. Claude Code will show an approval prompt before executing it (because of the `ask` permission). Wait for that approval before proceeding to Step 6.
-
-### Step 6: Output
-
-The script prints the issue URL. Share it with the user:
-
-```
-Issue #42 ready: https://github.com/{owner}/{repo}/issues/42
-Run `feature-kickoff` to create the branch.
-```
-
+Write the draft to `.claude/issue-draft.md`. This triggers a `PostToolUse` hook that runs `create-issue-from-draft.ts` automatically — Claude Code will show an approval prompt before it executes. Tell the user to approve the prompt when they're happy with the draft, or to edit the file first and re-save if they want changes.
 
 ## Project setup (one-time)
 
 Two entries are required in the consuming project before the draft workflow is usable:
 
-**1. `.claude/settings.json` — gate the create script behind an approval prompt:**
+**1. `.claude/settings.json` — gate the hook behind an approval prompt:**
 
 ```json
 {
@@ -102,7 +86,7 @@ Two entries are required in the consuming project before the draft workflow is u
 }
 ```
 
-This ensures Claude Code always asks for explicit approval before creating an issue, even if `Bash` is broadly auto-allowed elsewhere.
+This ensures Claude Code always prompts before the `PostToolUse` hook creates the issue, even if `Bash` is broadly auto-allowed elsewhere. The prompt fires automatically when `.claude/issue-draft.md` is written — no separate confirmation step needed.
 
 **2. `.gitignore` — keep drafts out of version control:**
 
