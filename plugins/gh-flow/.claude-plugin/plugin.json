@@ -1,6 +1,6 @@
 {
   "name": "gh-flow",
-  "description": "Complete GitHub Flow lifecycle — from issue creation through feature development, merge cleanup, to release tagging. Three skills with deterministic hook enforcement for branch naming, CI gating, semver validation, and more.",
+  "description": "Complete GitHub Flow lifecycle — issue scoping, feature development, and merge cleanup. Three skills with deterministic hook enforcement for branch naming, CI gating, and more.",
   "version": "0.2.0",
   "author": {
     "name": "Himanshu Borah"

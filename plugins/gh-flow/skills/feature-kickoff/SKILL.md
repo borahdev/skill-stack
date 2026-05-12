@@ -1,36 +1,32 @@
 ---
 name: feature-kickoff
 description: >
-  Bootstrap a new feature or bugfix in a GitHub Flow workflow. Use when the user
-  wants to start working on something new — creating an issue, spinning up a
-  feature branch, or both. Trigger on phrases like "start a new feature",
-  "create an issue and branch", "kick off work on", "begin a task", "new branch
-  for", "set up a feature branch". Uses gh CLI exclusively — no browser needed.
+  Create a feature branch for an existing GitHub issue in a GitHub Flow workflow.
+  Use when the user has an issue number and wants to start a branch. Trigger on
+  phrases like "start a new feature", "kick off work on", "begin a task", "new
+  branch for", "set up a feature branch", "branch for issue #N". Always runs
+  after issue-plan — issue-plan produces the issue number this skill uses.
+  Uses gh CLI exclusively — no browser needed.
 ---
 
 # Feature kickoff
 
 ## Workflow
 
-1. Create a GitHub issue
-   ```bash
-   gh issue create --title "..." --body "..." --assignee @me
-   ```
-
-2. Create a feature branch from up-to-date main
+1. Create a feature branch from up-to-date main
    ```bash
    git checkout main && git pull origin main
    git checkout -b feature/42-add-user-auth
    ```
 
-3. Push the branch
+2. Push the branch
    ```bash
    git push -u origin feature/42-add-user-auth
    ```
 
 ## What you handle
 
-- Writing meaningful issue titles and descriptions
-- Choosing the right branch slug from a vague user request
+- Choosing the right branch slug from the issue title
+- Ensuring main is up to date before branching
 
 See `references/CONVENTIONS.md` for branch naming rules and hook behavior.
