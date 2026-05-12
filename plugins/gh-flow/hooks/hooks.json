@@ -7,31 +7,31 @@
           {
             "type": "command",
             "if": "Bash(git push *)",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/pre-push.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pre-push.ts",
             "description": "Blocks direct git push to main/master — enforces PR-based workflow"
           },
           {
             "type": "command",
             "if": "Bash(git checkout -b *|git switch -c *)",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/branch-validator.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/branch-validator.ts",
             "description": "Validates branch names on git checkout -b / git switch -c"
           },
           {
             "type": "command",
             "if": "Bash(git checkout -b *|git switch -c *)",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/stale-main-guard.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/stale-main-guard.ts",
             "description": "Ensures main is up-to-date before creating a feature branch"
           },
           {
             "type": "command",
             "if": "Bash(gh pr merge *)",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/ci-gate.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/ci-gate.ts",
             "description": "Blocks gh pr merge if CI checks are failing or pending"
           },
           {
             "type": "command",
             "if": "Bash(gh pr merge *)",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/merge-strategy.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/merge-strategy.ts",
             "description": "Enforces --squash --delete-branch on gh pr merge"
           }
         ]
@@ -43,17 +43,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/kickoff-checklist.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/kickoff-checklist.ts",
             "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
           },
           {
             "type": "command",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/issue-plan-checklist.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-plan-checklist.ts",
             "description": "Warns if a recently created issue is missing type label, milestone, or assignee"
           },
           {
             "type": "command",
-            "command": "bun {$CLAUDE_PLUGIN_ROOT}/src/hooks/cleanup-verification.ts",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/cleanup-verification.ts",
             "description": "Verifies branch cleanup and main sync after merge"
           }
         ]
