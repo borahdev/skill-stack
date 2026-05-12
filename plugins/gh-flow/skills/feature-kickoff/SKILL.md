@@ -14,7 +14,7 @@ description: >
 
 1. Create a GitHub issue
    ```bash
-   gh issue create --title "..." --body "..." --label enhancement --assignee @me
+   gh issue create --title "..." --body "..." --assignee @me
    ```
 
 2. Create a feature branch from up-to-date main
@@ -32,6 +32,5 @@ description: >
 
 - Writing meaningful issue titles and descriptions
 - Choosing the right branch slug from a vague user request
-- Selecting appropriate labels
 
 See `references/CONVENTIONS.md` for branch naming rules and hook behavior.

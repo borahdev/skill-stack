@@ -17,4 +17,4 @@ Examples:
 
 - Branch names are validated against the naming convention (regex, instant)
 - If main is behind origin, `git pull` is auto-prepended to the branch command
-- On completion: issue must exist with labels and assignee, branch must be pushed
+- On completion: issue must exist with assignee, branch must be pushed

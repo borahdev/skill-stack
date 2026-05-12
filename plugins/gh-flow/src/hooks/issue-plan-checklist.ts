@@ -4,12 +4,11 @@
  *
  * Self-scoping: only runs when on main/master (pre-branch context).
  * Checks that the most recently created open issue (by @me, within last 10 min)
- * has a type label, a milestone, and an assignee.
+ * has a milestone and an assignee.
  *
  * Non-blocking: always exits 0, warns to stdout if checks fail.
  */
 
-const TYPE_LABELS = new Set(['feat', 'bugfix', 'hotfix']);
 const RECENT_WINDOW_MS = 10 * 60 * 1000;
 
 if (import.meta.main) {
@@ -27,14 +26,14 @@ if (import.meta.main) {
 
     const [owner, repoName] = repo.split('/');
     const issueResult =
-      await Bun.$`gh issue list --author @me --state open --limit 1 --json number,title,labels,assignees,milestone,createdAt --repo ${owner}/${repoName}`.quiet();
+      await Bun.$`gh issue list --author @me --state open --limit 1 --json number,title,assignees,milestone,createdAt --repo ${owner}/${repoName}`.quiet();
 
     const issues: IssueSummary[] = JSON.parse(issueResult.text().trim());
     if (!issues.length) {
       process.exit(0);
     }
 
-    const issue = issues[0];
+    const issue = issues[0]!;
     const age = Date.now() - new Date(issue.createdAt).getTime();
     if (age > RECENT_WINDOW_MS) {
       process.exit(0);
@@ -61,7 +60,6 @@ if (import.meta.main) {
 interface IssueSummary {
   number: number;
   title: string;
-  labels: { name: string }[];
   assignees: { login: string }[];
   milestone: { title: string } | null;
   createdAt: string;
@@ -69,11 +67,6 @@ interface IssueSummary {
 
 export function validateIssue(issue: IssueSummary): string[] {
   const warnings: string[] = [];
-
-  const hasTypeLabel = issue.labels.some((l) => TYPE_LABELS.has(l.name));
-  if (!hasTypeLabel) {
-    warnings.push('No type label — add feat, bugfix, or hotfix');
-  }
 
   if (!issue.milestone) {
     warnings.push('No milestone — assign to a release milestone or Backlog');

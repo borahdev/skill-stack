@@ -2,8 +2,8 @@
 /**
  * Claude Code PreToolUse:Bash hook — issue template guard.
  *
- * Fires before `gh issue create`. Validates that the command uses a type
- * label and that the body follows the template structure (required sections
+ * Fires before `gh issue create`. Validates that the title uses a type prefix
+ * and that the body follows the template structure (required sections
  * and at least one task checkbox). Blocks with exit 2 if not.
  *
  * Exit codes:
@@ -13,7 +13,7 @@
 
 import { stripQuotedArgs } from './utils';
 
-const TYPE_LABELS = ['feat', 'bugfix', 'hotfix'];
+const ISSUE_TYPES = ['feat', 'bugfix', 'hotfix'];
 
 /** Required section headings per issue type. */
 const REQUIRED_SECTIONS: Record<string, string[]> = {
@@ -52,12 +52,10 @@ export function isIssueCreate(command: string): boolean {
   return /gh\s+issue\s+create/.test(stripQuotedArgs(command));
 }
 
-export function extractTypeLabel(command: string): string | null {
-  // Match --label "feat" or --label feat (any of the three types)
-  for (const type of TYPE_LABELS) {
-    if (new RegExp(`--label[= ]["']?${type}["']?`).test(command)) return type;
-  }
-  return null;
+export function extractTypeFromTitle(command: string): string | null {
+  // Match --title "feat: ..." or --title 'bugfix: ...' etc.
+  const titleMatch = command.match(/--title[= ]["']?(feat|bugfix|hotfix):/);
+  return titleMatch ? titleMatch[1]! : null;
 }
 
 export function extractBody(command: string): string {
@@ -78,9 +76,9 @@ export function extractBody(command: string): string {
 export function validate(command: string): string[] {
   const violations: string[] = [];
 
-  const type = extractTypeLabel(command);
+  const type = extractTypeFromTitle(command);
   if (!type) {
-    violations.push(`Missing type label — add --label with one of: ${TYPE_LABELS.join(', ')}`);
+    violations.push(`Missing type prefix in title — start --title with one of: ${ISSUE_TYPES.map(t => t + ':').join(', ')}`);
     return violations; // can't check sections without knowing the type
   }
 
