@@ -1,7 +1,6 @@
 name: "Hotfix"
 description: "Urgent production fix"
 title: "hotfix: "
-labels: ["hotfix", "priority:high"]
 body:
   - type: textarea
     id: impact

@@ -5,7 +5,7 @@
  * Usage:
  *   bun setup.ts
  *
- * Idempotent — safe to re-run. Label/milestone conflicts are ignored.
+ * Idempotent — safe to re-run. Milestone conflicts are ignored.
  * Commit is handled by the project-setup-commit PostToolUse hook.
  */
 
@@ -14,17 +14,6 @@ import { join, dirname } from 'node:path';
 const SKILL_DIR = dirname(import.meta.dir ?? '.');
 const ASSETS_DIR = join(SKILL_DIR, 'assets');
 
-const TYPE_LABELS = [
-  { name: 'feat',   color: '0075ca', description: 'New feature or enhancement' },
-  { name: 'bugfix', color: 'e4e669', description: 'Bug that needs fixing' },
-  { name: 'hotfix', color: 'd93f0b', description: 'Urgent production fix' },
-];
-
-const PRIORITY_LABELS = [
-  { name: 'priority:high',   color: 'b60205', description: '' },
-  { name: 'priority:medium', color: 'fbca04', description: '' },
-  { name: 'priority:low',    color: '0e8a16', description: '' },
-];
 
 const MILESTONES = [
   { title: 'v1.0',    description: 'First release' },
@@ -57,18 +46,9 @@ if (!REPO.includes('/')) {
 
 console.log(`\nBootstrapping ${REPO}\n`);
 
-// ── 1. Labels ─────────────────────────────────────────────────────────────────
+// ── 1. Issue templates ────────────────────────────────────────────────────────────
 
-console.log('── Labels');
-for (const label of [...TYPE_LABELS, ...PRIORITY_LABELS]) {
-  const r = await Bun.$`gh label create ${label.name} --color ${label.color} --description ${label.description} --repo ${REPO}`.quiet().nothrow();
-  if (r.exitCode === 0) ok(label.name);
-  else skip(label.name);
-}
-
-// ── 2. Issue templates ────────────────────────────────────────────────────────
-
-console.log('\n── Templates');
+console.log('── Templates');
 await Bun.$`mkdir -p .github/ISSUE_TEMPLATE`.quiet();
 
 for (const { asset, dest } of TEMPLATE_FILES) {
@@ -77,7 +57,7 @@ for (const { asset, dest } of TEMPLATE_FILES) {
   ok(dest);
 }
 
-// ── 3. Milestones ─────────────────────────────────────────────────────────────
+// ── 2. Milestones ─────────────────────────────────────────────────────────────────
 
 console.log('\n── Milestones');
 for (const ms of MILESTONES) {
@@ -86,7 +66,7 @@ for (const ms of MILESTONES) {
   else skip(ms.title);
 }
 
-// ── 4. GitHub Project ─────────────────────────────────────────────────────────
+// ── 3. GitHub Project ─────────────────────────────────────────────────────────────
 
 console.log('\n── GitHub Project');
 
@@ -135,7 +115,7 @@ if (!hasProjectScope) {
   }
 }
 
-// ── 5. Write metadata ─────────────────────────────────────────────────────────
+// ── 4. Write metadata ─────────────────────────────────────────────────────────────
 
 console.log('\n── Metadata');
 if (projectNumber !== null) {

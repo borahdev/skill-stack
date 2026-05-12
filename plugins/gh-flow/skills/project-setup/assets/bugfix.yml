@@ -1,7 +1,6 @@
 name: "Bug Fix"
 description: "A bug that needs fixing"
 title: "bugfix: "
-labels: ["bugfix"]
 body:
   - type: textarea
     id: description

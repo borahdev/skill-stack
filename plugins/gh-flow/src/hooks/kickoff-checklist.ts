@@ -9,7 +9,6 @@
  * Verifies:
  *   - Branch name is valid
  *   - Issue exists in GitHub
- *   - Issue has labels
  *   - Issue has assignees
  *
  * Exit codes:
@@ -35,7 +34,7 @@ if (import.meta.main) {
     }
 
     // Fetch issue data from GitHub
-    const issueResult = await Bun.$`gh issue view ${issueNumber} --json title,labels,assignees`.quiet();
+    const issueResult = await Bun.$`gh issue view ${issueNumber} --json title,assignees`.quiet();
     const issueData = JSON.parse(issueResult.text().trim());
 
     const missing = validateChecklist(issueData);
@@ -72,17 +71,12 @@ export function extractIssueNumber(branchName: string): string | null {
  */
 export function validateChecklist(issueData: {
   title?: string;
-  labels?: { name: string }[];
   assignees?: { login: string }[];
 }): string[] {
   const missing: string[] = [];
 
   if (!issueData.title) {
     missing.push('Issue has no title');
-  }
-
-  if (!issueData.labels || issueData.labels.length === 0) {
-    missing.push('Issue has no labels — add at least one label');
   }
 
   if (!issueData.assignees || issueData.assignees.length === 0) {

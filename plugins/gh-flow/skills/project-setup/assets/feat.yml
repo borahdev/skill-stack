@@ -1,7 +1,6 @@
 name: "Feature"
 description: "New feature or enhancement"
 title: "feat: "
-labels: ["feat"]
 body:
   - type: textarea
     id: context
