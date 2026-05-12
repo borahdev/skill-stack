@@ -29,11 +29,13 @@ only ones that would materially change the approach or type classification.
 
 Determine which of the three GitHub Flow types applies:
 
-| Type | When to use |
-|---|---|
-| `feat` | New capability, enhancement, anything additive |
-| `bugfix` | Something broken that should work |
-| `hotfix` | Production is broken, fix must go out immediately |
+| Type | When to use | Template |
+|---|---|---|
+| `feat` | New capability, enhancement, anything additive | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/feat.md` |
+| `bugfix` | Something broken that should work | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/bugfix.md` |
+| `hotfix` | Production is broken, fix must go out immediately | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/hotfix.md` |
+
+Read the matching template file now — the body you write in Step 6 must follow its structure.
 
 ### Step 3: Read relevant codebase
 
@@ -68,28 +70,20 @@ If no milestones exist yet, proceed without one.
 
 ### Step 6: Create the issue
 
+Fill in the template read in Step 2 with content derived from steps 1–4, then create the issue:
+
 ```bash
 gh issue create \
   --title "{type}: {short description}" \
   --milestone "Backlog" \
   --assignee "@me" \
   --body "$(cat <<'EOF'
-## Context & Goal
-{why we're doing this and what outcome we want}
-
-## Approach
-{simplest correct implementation path — informed by codebase read in step 3}
-
-## Tasks
-- [ ] {task 1}
-- [ ] {task 2}
-
-## Acceptance Criteria
-- {criterion 1}
-- {criterion 2}
+{filled-in template body}
 EOF
 )"
 ```
+
+If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
 ### Step 6: Output
 

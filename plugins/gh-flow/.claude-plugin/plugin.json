@@ -1,7 +1,7 @@
 {
   "name": "gh-flow",
   "description": "Complete GitHub Flow lifecycle — issue scoping, feature development, and merge cleanup. Three skills with deterministic hook enforcement for branch naming, CI gating, and more.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Himanshu Borah"
   },
