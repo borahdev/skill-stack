@@ -14,14 +14,9 @@ The roadmap is owned by the developer, not Claude. Milestones hold release phase
 Issues are JIT — scoped right before branching, one branch's worth of work.
 Claude reads one issue at a time; it never sees the roadmap.
 
-## Label taxonomy
+## Issue type taxonomy
 
-**Type labels** (feat / bugfix / hotfix) map 1:1 to branch types and are mutually exclusive.
-No `chore` label — maintenance work uses one of the three branch types plus GitHub's
-built-in labels (`dependencies`, `documentation`, etc.) for extra specificity.
-
-**Priority labels** (priority:high / priority:medium / priority:low) are optional and
-can be added to any issue.
+Issue type is conveyed via the title prefix (`feat:` / `bugfix:` / `hotfix:`), which maps 1:1 to branch types and is mutually exclusive. No `chore` type — maintenance work uses `feat` or `bugfix` as appropriate.
 
 ## `.github/metadata.json`
 
@@ -36,5 +31,4 @@ Do not delete this file — it is the shared config for all gh-flow skills.
 
 ## Idempotency
 
-`project-setup` is safe to re-run. `gh label create` will error on duplicates but
-Claude should catch and ignore those errors, continuing with the remaining steps.
+`project-setup` is safe to re-run. Milestone conflicts are ignored automatically.

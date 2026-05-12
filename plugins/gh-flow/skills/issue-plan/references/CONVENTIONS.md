@@ -28,12 +28,12 @@ One issue = one branch = one PR. If the request would require more than one bran
 - Scope the current issue to the first deliverable only
 - Create the follow-on issue(s) separately (can be in Backlog milestone)
 
-## Type label rules
+## Issue type
 
-Exactly one type label per issue:
-- `feat` — new capability or enhancement
-- `bugfix` — something broken, non-urgent
-- `hotfix` — production broken, must ship immediately
+Exactly one type per issue, reflected in the title prefix:
+- `feat:` — new capability or enhancement
+- `bugfix:` — something broken, non-urgent
+- `hotfix:` — production broken, must ship immediately
 
 No `chore` issues — maintenance work uses `feat` or `bugfix` as appropriate.
 
@@ -46,10 +46,12 @@ Every issue must have a milestone:
 
 ## Hook behavior
 
-The `issue-plan-checklist` Stop hook fires when Claude stops while on `main`.
-It checks the most recently created issue for:
-- A type label (`feat` / `bugfix` / `hotfix`)
-- A milestone assigned
-- `@me` as assignee
+**`issue-template-guard`** — PreToolUse hook, fires before every `gh issue create`.
+- Requires `--title` to start with `feat:`, `bugfix:`, or `hotfix:`
+- Validates `--body` has the required sections for that type
+- Requires at least one `- [ ]` task checkbox
+- Blocking (exit 2) — Claude must fix and retry
 
-It is non-blocking (exit 0) — warns only, does not halt execution.
+**`issue-plan-checklist`** — Stop hook, fires when Claude stops while on `main`.
+- Checks the most recently created issue (within last 10 min) for a milestone and assignee
+- Non-blocking (exit 0) — warns only, does not halt execution

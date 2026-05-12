@@ -71,8 +71,7 @@ If no milestones exist yet, suggest running `project-setup` first, or proceed wi
 ```bash
 gh issue create \
   --title "{type}: {short description}" \
-  --label "{type}" \
-  --milestone "{chosen milestone}" \
+  --milestone "Backlog" \
   --assignee "@me" \
   --body "$(cat <<'EOF'
 ## Context & Goal
@@ -92,7 +91,7 @@ EOF
 )"
 ```
 
-### Step 7: Output
+### Step 6: Output
 
 Share the issue URL with the user and confirm it's ready:
 
@@ -108,7 +107,6 @@ Adding the issue to the GitHub Project is handled automatically by a PostToolUse
 - Asking at most 2 clarifying questions before writing the issue
 - Reading the codebase to write an accurate Approach section
 - Pushing back on scope that spans more than one branch
-- Choosing the correct type label
 - Writing Acceptance Criteria before Tasks
 
 See `references/CONVENTIONS.md` for issue structure and direction-change patterns.
