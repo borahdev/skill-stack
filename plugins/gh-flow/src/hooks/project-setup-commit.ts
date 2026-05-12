@@ -6,10 +6,15 @@
 
 if (import.meta.main) {
   try {
-    const statusResult = await Bun.$`git status --porcelain .github/`.quiet();
-    if (statusResult.text().trim()) {
-      await Bun.$`git add .github/`.quiet();
-      await Bun.$`git commit -m "chore: add issue templates, PR template, and project config"`.quiet();
+    // Always add .github/ to ensure all files (templates, metadata) are staged
+    await Bun.$`git add .github/`.quiet();
+
+    // Check if there are staged changes to commit
+    const statusResult = await Bun.$`git status --porcelain`.quiet();
+    const stagedChanges = statusResult.text().trim().split('\n').some(line => line.startsWith('A') || line.startsWith('M'));
+
+    if (stagedChanges) {
+      await Bun.$`git commit -m "chore: add issue templates, PR template, project config, and project metadata"`.quiet();
       console.log('project-setup: committed .github/ changes');
     }
 
