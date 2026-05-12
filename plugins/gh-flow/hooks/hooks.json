@@ -6,12 +6,6 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(gh issue create *)",
-            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-template-guard.ts",
-            "description": "Blocks gh issue create if type label or required template sections are missing"
-          },
-          {
-            "type": "command",
             "if": "Bash(git push *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pre-push.ts",
             "description": "Blocks direct git push to main/master — enforces PR-based workflow"
@@ -39,25 +33,6 @@
             "if": "Bash(gh pr merge *)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/merge-strategy.ts",
             "description": "Enforces --squash --delete-branch on gh pr merge"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Bash(bun *setup.ts*)",
-            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/project-setup-commit.ts",
-            "description": "Auto-commits .github/ files after project-setup script runs"
-          },
-          {
-            "type": "command",
-            "if": "Bash(gh issue create *)",
-            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-project-add.ts",
-            "description": "Adds newly created issue to GitHub Project defined in .github/metadata.json"
           }
         ]
       }

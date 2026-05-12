@@ -46,12 +46,6 @@ Every issue must have a milestone:
 
 ## Hook behavior
 
-**`issue-template-guard`** — PreToolUse hook, fires before every `gh issue create`.
-- Requires `--title` to start with `feat:`, `bugfix:`, or `hotfix:`
-- Validates `--body` has the required sections for that type
-- Requires at least one `- [ ]` task checkbox
-- Blocking (exit 2) — Claude must fix and retry
-
 **`issue-plan-checklist`** — Stop hook, fires when Claude stops while on `main`.
 - Checks the most recently created issue (within last 10 min) for a milestone and assignee
 - Non-blocking (exit 0) — warns only, does not halt execution

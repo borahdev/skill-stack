@@ -64,7 +64,7 @@ gh api repos/{owner}/{repo}/milestones --jq '.[].title'
 
 Get `{owner}/{repo}` from: `gh repo view --json owner,name -q '"\(.owner.login)/\(.name)"'`
 
-If no milestones exist yet, suggest running `project-setup` first, or proceed without one.
+If no milestones exist yet, proceed without one.
 
 ### Step 6: Create the issue
 
@@ -100,7 +100,6 @@ Issue #42 ready: https://github.com/{owner}/{repo}/issues/42
 Run `feature-kickoff` to create the branch.
 ```
 
-Adding the issue to the GitHub Project is handled automatically by a PostToolUse hook.
 
 ## What you handle
 
