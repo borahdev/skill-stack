@@ -35,7 +35,7 @@ Determine which of the three GitHub Flow types applies:
 | `bugfix` | Something broken that should work | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/bugfix.md` |
 | `hotfix` | Production is broken, fix must go out immediately | `$CLAUDE_PROJECT_DIR/.github/ISSUE_TEMPLATE/hotfix.md` |
 
-Read the matching template file now — the body you write in Step 6 must follow its structure.
+Read the matching template file now — the body you write in Step 5 must follow its structure.
 
 ### Step 3: Read relevant codebase
 
@@ -56,44 +56,61 @@ Rules:
 - No over-engineering: if a naive implementation exists, prefer it
 - Tasks must be checkboxes `- [ ]` — Claude will tick them as it works
 
-### Step 5: Pick milestone
+### Step 5: Write the draft
 
-List available milestones and ask the user which bucket this belongs to:
+Fill in the template read in Step 2 with content derived from steps 1–4, then write it to `.claude/issue-draft.md`:
 
-```bash
-gh api repos/{owner}/{repo}/milestones --jq '.[].title'
 ```
+# {type}: {short description}
 
-Get `{owner}/{repo}` from: `gh repo view --json owner,name -q '"\(.owner.login)/\(.name)"'`
-
-If no milestones exist yet, proceed without one.
-
-### Step 6: Create the issue
-
-Fill in the template read in Step 2 with content derived from steps 1–4, then create the issue:
-
-```bash
-gh issue create \
-  --title "{type}: {short description}" \
-  --milestone "Backlog" \
-  --assignee "@me" \
-  --body "$(cat <<'EOF'
 {filled-in template body}
-EOF
-)"
 ```
+
+The first line (`# type: description`) becomes the issue title. Everything after becomes the body.
 
 If no template file exists for the type, the body must at minimum cover: context/goal, approach, tasks (`- [ ]`), and acceptance criteria.
 
+Tell the user the draft is at `.claude/issue-draft.md` and they can edit it. When they're ready, run:
+
+```bash
+bun $CLAUDE_PLUGIN_ROOT/src/hooks/create-issue-from-draft.ts
+```
+
+This command requires explicit approval — Claude Code will prompt before running it.
+
 ### Step 6: Output
 
-Share the issue URL with the user and confirm it's ready:
+The script prints the issue URL. Share it with the user:
 
 ```
 Issue #42 ready: https://github.com/{owner}/{repo}/issues/42
 Run `feature-kickoff` to create the branch.
 ```
 
+
+## Project setup (one-time)
+
+Two entries are required in the consuming project before the draft workflow is usable:
+
+**1. `.claude/settings.json` — gate the create script behind an approval prompt:**
+
+```json
+{
+  "permissions": {
+    "ask": ["Bash(bun */create-issue-from-draft.ts)"]
+  }
+}
+```
+
+This ensures Claude Code always asks for explicit approval before creating an issue, even if `Bash` is broadly auto-allowed elsewhere.
+
+**2. `.gitignore` — keep drafts out of version control:**
+
+```
+.claude/issue-draft.md
+```
+
+If the user hasn't done these steps, tell them before running the draft workflow.
 
 ## What you handle
 

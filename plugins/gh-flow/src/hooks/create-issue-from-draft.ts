@@ -1,0 +1,86 @@
+#!/usr/bin/env bun
+/**
+ * Creates a GitHub issue from .claude/issue-draft.md.
+ *
+ * Draft format:
+ *   # type: short description    ← first line, becomes the issue title
+ *   <blank line>
+ *   ...filled template body...   ← everything after the title line
+ *
+ * Gated by permissions.ask — never auto-allowed. User edits the draft,
+ * then approves Claude running this script.
+ *
+ * Exit 0: issue created, draft deleted, issue URL printed.
+ * Exit 1: validation error or gh failure — draft preserved for editing.
+ */
+
+import { existsSync } from 'node:fs';
+import { unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve, join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+const projectDir = process.env.CLAUDE_PROJECT_DIR;
+if (!projectDir) {
+  console.error('CLAUDE_PROJECT_DIR is not set — cannot locate issue draft.');
+  process.exit(1);
+}
+
+const draftPath = resolve(projectDir, '.claude', 'issue-draft.md');
+
+if (!existsSync(draftPath)) {
+  console.error(`No issue draft found at ${draftPath}`);
+  console.error('Run issue-plan first to generate the draft.');
+  process.exit(1);
+}
+
+const raw = await Bun.file(draftPath).text();
+const lines = raw.split('\n');
+
+// First non-empty line must be `# type: description`
+const titleLineIndex = lines.findIndex((l) => l.trim().length > 0);
+const titleLine = titleLineIndex >= 0 ? lines[titleLineIndex] : '';
+
+if (!titleLine || !titleLine.startsWith('# ')) {
+  console.error('Draft is missing a valid title line.');
+  console.error('The first line must be:  # type: short description');
+  console.error(`Found: ${JSON.stringify(titleLine)}`);
+  process.exit(1);
+}
+
+const title = titleLine.slice(2).trim();
+if (!title) {
+  console.error('Title is empty — the first line must be:  # type: short description');
+  process.exit(1);
+}
+
+// Body = everything after the title line
+const body = lines.slice(titleLineIndex + 1).join('\n').trim();
+if (!body) {
+  console.error('Draft body is empty — fill in the template sections before creating the issue.');
+  process.exit(1);
+}
+
+// Write body to a temp file — safer than shell interpolation for multi-line content.
+// Title is passed as a Bun shell arg and is auto-escaped.
+const tmpFile = join(tmpdir(), `issue-body-${randomUUID()}.md`);
+let issueUrl = '';
+try {
+  await writeFile(tmpFile, body, 'utf8');
+  issueUrl = (
+    await Bun.$`gh issue create --title ${title} --milestone Backlog --assignee @me --body-file ${tmpFile}`.text()
+  ).trim();
+} catch (err) {
+  const msg = err instanceof Error ? err.message : String(err);
+  console.error(`gh issue create failed: ${msg}`);
+  console.error(`Draft preserved at ${draftPath} — fix and try again.`);
+  process.exit(1);
+} finally {
+  await unlink(tmpFile).catch(() => {});
+}
+
+console.log(`Issue created: ${issueUrl}`);
+console.log('Run `feature-kickoff` to create the branch.');
+
+// Clean up draft only after confirmed success
+await unlink(draftPath);
