@@ -80,7 +80,7 @@ console.log(`Issue #${issueNumber} ready: ${issueUrl}`);
 console.log("Run `feature-kickoff` to create the branch.");
 
 // Clean up both files only after confirmed success
-const sentinelPath = resolve(projectDir, '.claude', 'issue-create');
+const sentinelPath = resolve(projectDir, '.claude', 'create-issue');
 await Promise.all([
   unlink(draftPath),
   unlink(sentinelPath).catch(() => {}),

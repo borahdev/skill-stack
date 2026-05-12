@@ -35,6 +35,17 @@
             "description": "Enforces --squash --delete-branch on gh pr merge"
           }
         ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Write(*create-issue)",
+            "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/pause-for-draft-review.ts",
+            "description": "Pauses before issue creation so user can review/edit issue-draft.md"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -43,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Write(*issue-create)",
+            "if": "Write(*create-issue)",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/create-issue-from-draft.ts",
             "description": "Creates GitHub issue from issue-draft.md when the sentinel file is written"
           }
