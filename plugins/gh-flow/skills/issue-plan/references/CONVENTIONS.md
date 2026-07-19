@@ -39,10 +39,10 @@ No `chore` issues — maintenance work uses `feat` or `bugfix` as appropriate.
 
 ## Milestone assignment
 
-Every issue must have a milestone:
-- A release milestone (e.g. `v1.0`) for scheduled work
-- `Backlog` for exploratory or not-yet-scheduled work
-- Never leave milestone blank — it's how issues appear on the Roadmap
+Every issue is created with the `Backlog` milestone — the create-issue hook sets
+this automatically. Retriage to a release milestone (e.g. `v1.0`) happens later,
+during planning, via `gh issue edit --milestone`. Never leave milestone blank —
+it's how issues appear on the Roadmap.
 
 ## Hook behavior
 

@@ -58,7 +58,7 @@ Rules:
 
 ### Step 5: Write the draft
 
-Fill in the template read in Step 2 with content derived from steps 1–4, then write it to `.claude/issue-draft.md`:
+Fill in the template read in Step 2 with content derived from steps 1–4, then write it to `.claude/gh-flow/issue-draft.md`:
 
 ```
 # {type}: {short description}

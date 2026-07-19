@@ -36,26 +36,14 @@ describe('kickoff-checklist', () => {
     test('returns empty array when all checks pass', () => {
       const result = validateChecklist({
         title: 'Add user auth',
-        labels: [{ name: 'feature' }],
         assignees: [{ login: 'octocat' }],
       });
       expect(result).toEqual([]);
     });
 
-    test('reports missing labels', () => {
-      const result = validateChecklist({
-        title: 'Add user auth',
-        labels: [],
-        assignees: [{ login: 'octocat' }],
-      });
-      expect(result).toHaveLength(1);
-      expect(result[0]).toContain('no labels');
-    });
-
     test('reports missing assignees', () => {
       const result = validateChecklist({
         title: 'Add user auth',
-        labels: [{ name: 'feature' }],
         assignees: [],
       });
       expect(result).toHaveLength(1);
@@ -65,7 +53,6 @@ describe('kickoff-checklist', () => {
     test('reports missing title', () => {
       const result = validateChecklist({
         title: '',
-        labels: [{ name: 'feature' }],
         assignees: [{ login: 'octocat' }],
       });
       expect(result).toHaveLength(1);
@@ -74,18 +61,18 @@ describe('kickoff-checklist', () => {
 
     test('reports multiple missing items', () => {
       const result = validateChecklist({
-        title: 'Some title',
-        labels: [],
+        title: '',
         assignees: [],
       });
       expect(result).toHaveLength(2);
     });
 
-    test('handles undefined labels and assignees', () => {
+    test('handles undefined assignees', () => {
       const result = validateChecklist({
         title: 'Some title',
       });
-      expect(result).toHaveLength(2);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toContain('no assignees');
     });
   });
 });

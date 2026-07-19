@@ -68,12 +68,12 @@
           {
             "type": "command",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/kickoff-checklist.ts",
-            "description": "Verifies issue, labels, assignee, and branch after feature kickoff"
+            "description": "Verifies issue, assignee, and branch after feature kickoff"
           },
           {
             "type": "command",
             "command": "bun $CLAUDE_PLUGIN_ROOT/src/hooks/issue-plan-checklist.ts",
-            "description": "Warns if a recently created issue is missing type label, milestone, or assignee"
+            "description": "Warns if a recently created issue is missing milestone or assignee"
           },
           {
             "type": "command",

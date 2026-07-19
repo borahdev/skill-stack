@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Creates a GitHub issue from .claude/issue-draft.md.
+ * Creates a GitHub issue from .claude/gh-flow/issue-draft.md.
  *
- * Triggered by a PostToolUse hook when .claude/issue-create sentinel is written.
+ * Triggered by a PostToolUse hook when the .claude/gh-flow/create-issue sentinel is written.
  * The sentinel write is gated by permissions.ask, giving the user a chance to
  * edit issue-draft.md first, then approve creation in one prompt.
  *
